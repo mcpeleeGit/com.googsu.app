@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.home.HomeFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Googsu Tools"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="다양한 도구들을 사용해보세요"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"
+            android:textColor="#666666" />
+
+        <!-- 첫 번째 행 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/button_text_compare"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="텍스트 비교"
+                android:textSize="12sp"
+                android:drawableTop="@drawable/ic_text_compare"
+                android:drawablePadding="8dp"
+                android:background="@drawable/menu_button_background"
+                android:textColor="@android:color/white" />
+
+            <Button
+                android:id="@+id/button_ip_info"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:text="IP 정보 확인"
+                android:textSize="12sp"
+                android:drawableTop="@drawable/ic_ip_info"
+                android:drawablePadding="8dp"
+                android:background="@drawable/menu_button_background"
+                android:textColor="@android:color/white" />
+
+            <Button
+                android:id="@+id/button_qr_scan"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="QR코드 주소분석"
+                android:textSize="10sp"
+                android:drawableTop="@drawable/ic_qr_scan"
+                android:drawablePadding="8dp"
+                android:background="@drawable/menu_button_background"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+
+        <!-- 두 번째 행 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/button_url_codec"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="URL 인코더/디코더"
+                android:textSize="12sp"
+                android:drawableTop="@drawable/ic_url_codec"
+                android:drawablePadding="8dp"
+                android:background="@drawable/menu_button_background"
+                android:textColor="@android:color/white" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/menu_button_background_disabled" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/menu_button_background_disabled" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="더 많은 도구들이 추가될 예정입니다"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:textColor="#999999" />
+
+    </LinearLayout>
+</ScrollView>
