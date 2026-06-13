@@ -35,6 +35,8 @@ class HomeFragment : Fragment() {
         val buttonIpInfo: Button = binding.buttonIpInfo
         val buttonQrScan: Button = binding.buttonQrScan
         val buttonUrlCodec: Button = binding.buttonUrlCodec
+        val buttonJsonFormatter: Button = binding.buttonJsonFormatter
+        val buttonBase64Codec: Button = binding.buttonBase64Codec
 
         buttonTextCompare.setOnClickListener {
             findNavController().navigate(R.id.nav_gallery)
@@ -50,6 +52,14 @@ class HomeFragment : Fragment() {
 
         buttonUrlCodec.setOnClickListener {
             findNavController().navigate(R.id.nav_urlcodec)
+        }
+
+        buttonJsonFormatter.setOnClickListener {
+            findNavController().navigate(R.id.nav_jsonformatter)
+        }
+
+        buttonBase64Codec.setOnClickListener {
+            findNavController().navigate(R.id.nav_base64codec)
         }
     }
 

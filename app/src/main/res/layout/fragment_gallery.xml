@@ -4,27 +4,30 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/screen_background"
     tools:context=".ui.gallery.GalleryFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="텍스트 비교"
+            android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:gravity="center"
+            android:gravity="start"
             android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="텍스트 1"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -35,14 +38,16 @@
             android:layout_height="120dp"
             android:hint="첫 번째 텍스트를 입력하세요"
             android:gravity="top|start"
-            android:background="@android:drawable/edit_text"
-            android:padding="8dp"
+            android:background="@drawable/input_surface"
+            android:padding="12dp"
+            android:inputType="textMultiLine"
             android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="텍스트 2"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -53,8 +58,9 @@
             android:layout_height="120dp"
             android:hint="두 번째 텍스트를 입력하세요"
             android:gravity="top|start"
-            android:background="@android:drawable/edit_text"
-            android:padding="8dp"
+            android:background="@drawable/input_surface"
+            android:padding="12dp"
+            android:inputType="textMultiLine"
             android:layout_marginBottom="16dp" />
 
         <LinearLayout
@@ -68,6 +74,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="대소문자 무시"
+                android:textColor="@color/text_primary"
                 android:checked="true" />
 
             <CheckBox
@@ -75,6 +82,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="공백 무시"
+                android:textColor="@color/text_primary"
                 android:checked="false" />
 
         </LinearLayout>
@@ -85,24 +93,43 @@
             android:layout_height="wrap_content"
             android:text="비교하기"
             android:textSize="16sp"
+            android:background="@drawable/menu_button_background"
+            android:textColor="@color/white"
             android:layout_marginBottom="16dp" />
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="비교 결과"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="비교 결과"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/button_copy_result"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="복사"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/text_result"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
+            android:background="@drawable/result_surface"
             android:padding="12dp"
             android:minHeight="100dp"
             android:text="텍스트를 입력하고 비교하기 버튼을 눌러주세요."
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:scrollbars="vertical" />
 

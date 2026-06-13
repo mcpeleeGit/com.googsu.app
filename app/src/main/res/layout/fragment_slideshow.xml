@@ -4,27 +4,30 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/screen_background"
     tools:context=".ui.slideshow.SlideshowFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="IP 정보 확인"
+            android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:gravity="center"
+            android:gravity="start"
             android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="IP 주소 입력:"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -34,8 +37,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="IP 주소를 입력하세요 (예: 8.8.8.8)"
-            android:inputType="text"
-            android:background="@android:drawable/edit_text"
+            android:inputType="phone"
+            android:background="@drawable/input_surface"
             android:padding="12dp"
             android:layout_marginBottom="16dp" />
 
@@ -45,12 +48,15 @@
             android:layout_height="wrap_content"
             android:text="IP 정보 확인"
             android:textSize="16sp"
+            android:background="@drawable/menu_button_background"
+            android:textColor="@color/white"
             android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="당신의 공인 IP 주소"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -60,27 +66,45 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="IP 주소를 확인 중..."
-            android:background="@android:color/white"
+            android:background="@drawable/result_surface"
             android:padding="12dp"
             android:layout_marginBottom="16dp"
+            android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="결과"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="결과"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/button_copy_result"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="복사"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/text_result"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
+            android:background="@drawable/result_surface"
             android:padding="12dp"
             android:minHeight="200dp"
             android:text="IP 주소를 입력하고 'IP 정보 확인' 버튼을 클릭하세요."
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:scrollbars="vertical" />
 

@@ -4,36 +4,23 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/screen_background"
     tools:context=".ui.qrscan.QRScanFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="QR코드 주소분석"
+            android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="카메라 미리보기"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
-
-        <androidx.camera.view.PreviewView
-            android:id="@+id/view_finder"
-            android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:background="@android:color/black"
+            android:gravity="start"
             android:layout_marginBottom="16dp" />
 
         <LinearLayout
@@ -49,7 +36,9 @@
                 android:layout_weight="1"
                 android:text="QR코드 스캔"
                 android:textSize="14sp"
-                android:layout_marginEnd="8dp" />
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/menu_button_background"
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/button_analyze"
@@ -58,7 +47,9 @@
                 android:layout_weight="1"
                 android:text="URL 분석"
                 android:textSize="14sp"
-                android:layout_marginStart="8dp" />
+                android:layout_marginStart="8dp"
+                android:background="@drawable/menu_button_background"
+                android:textColor="@color/white" />
 
         </LinearLayout>
 
@@ -66,6 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="스캔된 URL"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -75,28 +67,45 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="스캔된 URL이 없습니다."
-            android:background="@android:color/white"
+            android:background="@drawable/result_surface"
             android:padding="12dp"
             android:layout_marginBottom="16dp"
             android:textSize="14sp"
-            android:textColor="#2196F3" />
+            android:textColor="@color/secondary" />
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="분석 결과"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="분석 결과"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/button_copy_result"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="복사"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/text_result"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
+            android:background="@drawable/result_surface"
             android:padding="12dp"
             android:minHeight="300dp"
             android:text="QR코드를 스캔하고 URL을 분석해보세요."
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:scrollbars="vertical" />
 

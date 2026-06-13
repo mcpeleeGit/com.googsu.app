@@ -36,6 +36,9 @@ class GalleryViewModel : ViewModel() {
         
         if (processedText1 == processedText2) {
             result.append("✅ 두 텍스트가 동일합니다.\n\n")
+            result.append("원본 텍스트 1 길이: ${text1.length}자\n")
+            result.append("원본 텍스트 2 길이: ${text2.length}자\n")
+            result.append("줄 수: ${text1.lines().size}줄 / ${text2.lines().size}줄\n")
         } else {
             result.append("❌ 두 텍스트가 다릅니다.\n\n")
             
@@ -43,6 +46,8 @@ class GalleryViewModel : ViewModel() {
             result.append("📊 분석 결과:\n")
             result.append("텍스트 1 길이: ${text1.length}자\n")
             result.append("텍스트 2 길이: ${text2.length}자\n")
+            result.append("줄 수: ${text1.lines().size}줄 / ${text2.lines().size}줄\n")
+            result.append("일치율: ${calculateSimilarity(processedText1, processedText2)}%\n")
             
             if (ignoreWhitespace) {
                 result.append("공백 제거 후 텍스트 1 길이: ${processedText1.length}자\n")
@@ -76,5 +81,13 @@ class GalleryViewModel : ViewModel() {
         }
 
         _comparisonResult.value = result.toString()
+    }
+
+    private fun calculateSimilarity(text1: String, text2: String): Int {
+        val maxLength = maxOf(text1.length, text2.length)
+        if (maxLength == 0) return 100
+
+        val sameCount = text1.zip(text2).count { (left, right) -> left == right }
+        return ((sameCount.toDouble() / maxLength) * 100).toInt()
     }
 }

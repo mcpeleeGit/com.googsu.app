@@ -24,5 +24,13 @@
             android:id="@+id/nav_urlcodec"
             android:icon="@drawable/ic_url_codec"
             android:title="@string/menu_urlcodec" />
+        <item
+            android:id="@+id/nav_jsonformatter"
+            android:icon="@drawable/ic_text_compare"
+            android:title="@string/menu_jsonformatter" />
+        <item
+            android:id="@+id/nav_base64codec"
+            android:icon="@drawable/ic_url_codec"
+            android:title="@string/menu_base64codec" />
     </group>
 </menu>

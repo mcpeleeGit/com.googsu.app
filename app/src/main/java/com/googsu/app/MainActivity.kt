@@ -8,6 +8,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.navigation.NavigationView
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.NavOptions
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
@@ -50,11 +51,35 @@ class MainActivity : AppCompatActivity() {
         // menu should be considered as top level destinations.
         appBarConfiguration = AppBarConfiguration(
             setOf(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow, R.id.nav_qrscan, R.id.nav_urlcodec
+                R.id.nav_home,
+                R.id.nav_gallery,
+                R.id.nav_slideshow,
+                R.id.nav_qrscan,
+                R.id.nav_urlcodec,
+                R.id.nav_jsonformatter,
+                R.id.nav_base64codec
             ), drawerLayout
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
+        navView.setNavigationItemSelectedListener { menuItem ->
+            val handled = when (menuItem.itemId) {
+                R.id.nav_home -> {
+                    val options = NavOptions.Builder()
+                        .setLaunchSingleTop(true)
+                        .setPopUpTo(R.id.mobile_navigation, true)
+                        .build()
+                    navController.navigate(R.id.nav_home, null, options)
+                    true
+                }
+                else -> {
+                    navController.navigate(menuItem.itemId)
+                    true
+                }
+            }
+            drawerLayout.closeDrawers()
+            handled
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

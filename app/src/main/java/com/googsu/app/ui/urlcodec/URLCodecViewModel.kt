@@ -25,6 +25,11 @@ class URLCodecViewModel : ViewModel() {
     private val dateFormat = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
 
     fun encodeUrl(input: String) {
+        if (input.isBlank()) {
+            _result.value = "인코딩할 URL 문자열을 입력해주세요."
+            return
+        }
+
         try {
             val encoded = URLEncoder.encode(input, StandardCharsets.UTF_8.toString())
             _result.value = "🔗 URL 인코딩 결과:\n\n$encoded"
@@ -36,6 +41,11 @@ class URLCodecViewModel : ViewModel() {
     }
 
     fun decodeUrl(input: String) {
+        if (input.isBlank()) {
+            _result.value = "디코딩할 URL 문자열을 입력해주세요."
+            return
+        }
+
         try {
             val decoded = URLDecoder.decode(input, StandardCharsets.UTF_8.toString())
             _result.value = "🔗 URL 디코딩 결과:\n\n$decoded"
@@ -48,6 +58,8 @@ class URLCodecViewModel : ViewModel() {
 
     fun clearResult() {
         _result.value = "URL 문자열을 입력하고 인코딩 또는 디코딩을 선택하세요."
+        conversionHistory.clear()
+        updateHistoryDisplay()
     }
 
     private fun addToHistory(operation: String, original: String, result: String) {

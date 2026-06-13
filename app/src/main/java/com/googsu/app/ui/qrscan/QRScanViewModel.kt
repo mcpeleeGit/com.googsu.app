@@ -5,8 +5,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.*
 import org.jsoup.Jsoup
-import java.net.URL
-import java.net.HttpURLConnection
 
 class QRScanViewModel : ViewModel() {
 
@@ -51,6 +49,7 @@ class QRScanViewModel : ViewModel() {
                         val result = StringBuilder()
                         result.append("🌐 URL 메타데이터 분석 결과\n\n")
                         result.append("📍 URL: $url\n\n")
+                        result.append("🔐 보안 연결: ${if (url.startsWith("https://")) "HTTPS" else "HTTP"}\n\n")
                         
                         // 제목
                         val title = doc.title()
@@ -139,7 +138,7 @@ class QRScanViewModel : ViewModel() {
                         result.toString()
                         
                     } catch (e: Exception) {
-                        "URL 분석에 실패했습니다: ${e.message}"
+                        "URL 분석에 실패했습니다. 주소가 유효한지, 외부 접속이 가능한지 확인해주세요.\n\n상세: ${e.message}"
                     }
                 }
                 _analysisResult.value = result

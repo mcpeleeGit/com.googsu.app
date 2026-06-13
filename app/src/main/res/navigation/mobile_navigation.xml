@@ -34,4 +34,16 @@
         android:name="com.googsu.app.ui.urlcodec.URLCodecFragment"
         android:label="@string/menu_urlcodec"
         tools:layout="@layout/fragment_urlcodec" />
+
+    <fragment
+        android:id="@+id/nav_jsonformatter"
+        android:name="com.googsu.app.ui.jsonformatter.JsonFormatterFragment"
+        android:label="@string/menu_jsonformatter"
+        tools:layout="@layout/fragment_jsonformatter" />
+
+    <fragment
+        android:id="@+id/nav_base64codec"
+        android:name="com.googsu.app.ui.base64codec.Base64CodecFragment"
+        android:label="@string/menu_base64codec"
+        tools:layout="@layout/fragment_base64codec" />
 </navigation>

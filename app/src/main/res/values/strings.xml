@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Googsu Application</string>
+    <string name="app_name">Googsu Tools</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Googsu Tools</string>
@@ -7,9 +7,11 @@
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
 
-    <string name="menu_home">Home</string>
+    <string name="menu_home">도구 홈</string>
     <string name="menu_gallery">텍스트 비교</string>
     <string name="menu_slideshow">IP 정보 확인</string>
     <string name="menu_qrscan">QR코드 주소분석</string>
     <string name="menu_urlcodec">URL 인코더/디코더</string>
+    <string name="menu_jsonformatter">JSON 포맷터</string>
+    <string name="menu_base64codec">Base64 코덱</string>
 </resources>

@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.*
-import java.net.InetAddress
 import java.net.URL
 import java.net.HttpURLConnection
 import org.json.JSONObject
@@ -53,12 +52,14 @@ class SlideshowViewModel : ViewModel() {
     }
 
     fun checkIpInfo(ipAddress: String) {
-        if (ipAddress.isBlank()) {
+        val targetIp = ipAddress.ifBlank { _myIpAddress.value.orEmpty() }
+
+        if (targetIp.isBlank() || targetIp == "확인 실패") {
             _ipInfoResult.value = "IP 주소를 입력해주세요."
             return
         }
 
-        if (!isValidIpAddress(ipAddress)) {
+        if (!isValidIpAddress(targetIp)) {
             _ipInfoResult.value = "올바른 IP 주소 형식을 입력해주세요. (예: 8.8.8.8)"
             return
         }
@@ -69,7 +70,7 @@ class SlideshowViewModel : ViewModel() {
             try {
                 val result = withContext(Dispatchers.IO) {
                     try {
-                        val url = URL("http://ip-api.com/json/$ipAddress?fields=status,message,country,countryCode,region,regionName,city,zip,lat,lon,timezone,isp,org,as,mobile,proxy,hosting,query")
+                        val url = URL("https://ipwho.is/$targetIp")
                         val connection = url.openConnection() as HttpURLConnection
                         connection.requestMethod = "GET"
                         connection.connectTimeout = 10000
@@ -94,21 +95,23 @@ class SlideshowViewModel : ViewModel() {
         return try {
             val json = JSONObject(jsonResponse)
             
-            if (json.getString("status") == "success") {
+            if (json.optBoolean("success", false)) {
+                val connection = json.optJSONObject("connection")
+                val security = json.optJSONObject("security")
                 val result = StringBuilder()
                 result.append("🌍 IP 정보 조회 결과\n\n")
-                result.append("📍 IP 주소: ${json.optString("query", "N/A")}\n")
+                result.append("📍 IP 주소: ${json.optString("ip", "N/A")}\n")
                 result.append("🌎 국가: ${json.optString("country", "N/A")} (${json.optString("countryCode", "N/A")})\n")
-                result.append("🏙️ 지역: ${json.optString("regionName", "N/A")} (${json.optString("region", "N/A")})\n")
+                result.append("🏙️ 지역: ${json.optString("region", "N/A")}\n")
                 result.append("🏘️ 도시: ${json.optString("city", "N/A")}\n")
-                result.append("📮 우편번호: ${json.optString("zip", "N/A")}\n")
+                result.append("📮 우편번호: ${json.optString("postal", "N/A")}\n")
                 result.append("🌐 시간대: ${json.optString("timezone", "N/A")}\n")
-                result.append("📡 ISP: ${json.optString("isp", "N/A")}\n")
-                result.append("🏢 조직: ${json.optString("org", "N/A")}\n")
-                result.append("🔄 AS: ${json.optString("as", "N/A")}\n")
-                result.append("📱 모바일: ${if (json.optBoolean("mobile", false)) "예" else "아니오"}\n")
-                result.append("🛡️ 프록시: ${if (json.optBoolean("proxy", false)) "예" else "아니오"}\n")
-                result.append("☁️ 호스팅: ${if (json.optBoolean("hosting", false)) "예" else "아니오"}\n")
+                result.append("📡 ISP: ${connection?.optString("isp", "N/A") ?: "N/A"}\n")
+                result.append("🏢 조직: ${connection?.optString("org", "N/A") ?: "N/A"}\n")
+                result.append("🔄 AS: ${connection?.optString("asn", "N/A") ?: "N/A"}\n")
+                result.append("🛡️ 프록시: ${if (security?.optBoolean("proxy", false) == true) "예" else "아니오"}\n")
+                result.append("☁️ VPN: ${if (security?.optBoolean("vpn", false) == true) "예" else "아니오"}\n")
+                result.append("🧭 타입: ${json.optString("type", "N/A")}\n")
                 result.append("📍 좌표: ${json.optDouble("lat", 0.0)}, ${json.optDouble("lon", 0.0)}\n")
                 
                 result.toString()
