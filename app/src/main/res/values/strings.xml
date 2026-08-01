@@ -14,4 +14,7 @@
     <string name="menu_urlcodec">URL 인코더/디코더</string>
     <string name="menu_jsonformatter">JSON 포맷터</string>
     <string name="menu_base64codec">Base64 코덱</string>
+    <string name="menu_hashgenerator">해시 생성기</string>
+    <string name="menu_timestampconverter">타임스탬프 변환</string>
+    <string name="menu_uuidgenerator">UUID 생성기</string>
 </resources>

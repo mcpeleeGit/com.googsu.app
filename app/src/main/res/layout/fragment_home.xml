@@ -136,6 +136,58 @@
 
         </LinearLayout>
 
+        <!-- 세 번째 행 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_hash_generator"
+                android:layout_width="0dp"
+                android:layout_height="132dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/menu_button_background"
+                android:drawableTop="@drawable/ic_hash_generator"
+                android:drawablePadding="8dp"
+                android:text="해시\n생성"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/button_timestamp_converter"
+                android:layout_width="0dp"
+                android:layout_height="132dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/menu_button_background"
+                android:drawableTop="@drawable/ic_timestamp_converter"
+                android:drawablePadding="8dp"
+                android:text="시간\n변환"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/button_uuid_generator"
+                android:layout_width="0dp"
+                android:layout_height="132dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/menu_button_background"
+                android:drawableTop="@drawable/ic_uuid_generator"
+                android:drawablePadding="8dp"
+                android:text="UUID\n생성"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -46,4 +46,22 @@
         android:name="com.googsu.app.ui.base64codec.Base64CodecFragment"
         android:label="@string/menu_base64codec"
         tools:layout="@layout/fragment_base64codec" />
+
+    <fragment
+        android:id="@+id/nav_hashgenerator"
+        android:name="com.googsu.app.ui.hashgenerator.HashGeneratorFragment"
+        android:label="@string/menu_hashgenerator"
+        tools:layout="@layout/fragment_hash_generator" />
+
+    <fragment
+        android:id="@+id/nav_timestampconverter"
+        android:name="com.googsu.app.ui.timestampconverter.TimestampConverterFragment"
+        android:label="@string/menu_timestampconverter"
+        tools:layout="@layout/fragment_timestamp_converter" />
+
+    <fragment
+        android:id="@+id/nav_uuidgenerator"
+        android:name="com.googsu.app.ui.uuidgenerator.UuidGeneratorFragment"
+        android:label="@string/menu_uuidgenerator"
+        tools:layout="@layout/fragment_uuid_generator" />
 </navigation>

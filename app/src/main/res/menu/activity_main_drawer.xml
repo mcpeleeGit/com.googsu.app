@@ -32,5 +32,17 @@
             android:id="@+id/nav_base64codec"
             android:icon="@drawable/ic_url_codec"
             android:title="@string/menu_base64codec" />
+        <item
+            android:id="@+id/nav_hashgenerator"
+            android:icon="@drawable/ic_hash_generator"
+            android:title="@string/menu_hashgenerator" />
+        <item
+            android:id="@+id/nav_timestampconverter"
+            android:icon="@drawable/ic_timestamp_converter"
+            android:title="@string/menu_timestampconverter" />
+        <item
+            android:id="@+id/nav_uuidgenerator"
+            android:icon="@drawable/ic_uuid_generator"
+            android:title="@string/menu_uuidgenerator" />
     </group>
 </menu>

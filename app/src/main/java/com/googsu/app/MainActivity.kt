@@ -57,7 +57,10 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_qrscan,
                 R.id.nav_urlcodec,
                 R.id.nav_jsonformatter,
-                R.id.nav_base64codec
+                R.id.nav_base64codec,
+                R.id.nav_hashgenerator,
+                R.id.nav_timestampconverter,
+                R.id.nav_uuidgenerator
             ), drawerLayout
         )
         setupActionBarWithNavController(navController, appBarConfiguration)

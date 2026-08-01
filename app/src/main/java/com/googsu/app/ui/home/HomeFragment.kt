@@ -37,6 +37,9 @@ class HomeFragment : Fragment() {
         val buttonUrlCodec: Button = binding.buttonUrlCodec
         val buttonJsonFormatter: Button = binding.buttonJsonFormatter
         val buttonBase64Codec: Button = binding.buttonBase64Codec
+        val buttonHashGenerator: Button = binding.buttonHashGenerator
+        val buttonTimestampConverter: Button = binding.buttonTimestampConverter
+        val buttonUuidGenerator: Button = binding.buttonUuidGenerator
 
         buttonTextCompare.setOnClickListener {
             findNavController().navigate(R.id.nav_gallery)
@@ -60,6 +63,18 @@ class HomeFragment : Fragment() {
 
         buttonBase64Codec.setOnClickListener {
             findNavController().navigate(R.id.nav_base64codec)
+        }
+
+        buttonHashGenerator.setOnClickListener {
+            findNavController().navigate(R.id.nav_hashgenerator)
+        }
+
+        buttonTimestampConverter.setOnClickListener {
+            findNavController().navigate(R.id.nav_timestampconverter)
+        }
+
+        buttonUuidGenerator.setOnClickListener {
+            findNavController().navigate(R.id.nav_uuidgenerator)
         }
     }
 
