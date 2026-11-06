@@ -11,8 +11,8 @@ android {
         applicationId = "com.googsu.app"
         minSdk = 35
         targetSdk = 36
-        versionCode = 14
-        versionName = "13.1"
+        versionCode = 16
+        versionName = "16"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
